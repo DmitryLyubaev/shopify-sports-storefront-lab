@@ -1,6 +1,6 @@
 # Relay Field Shopify storefront lab
 
-Relay Field is an original mobile-first Online Store 2.0 theme for a synthetic sports retailer. The demo runs from the Track & Training collection through a size selection and into a Shopify cart.
+Relay Field is an original mobile-first Online Store 2.0 theme for a synthetic sports retailer. The local demo verifies size availability and the variant and quantity submitted by the add-to-cart form. The Shopify dev-store run is deferred. It will verify the full collection-to-cart journey and the expected A$64.00 subtotal for two Training Tees in size L.
 
 - `theme/` contains the Liquid layout, JSON templates, sections, CSS and a small vanilla JavaScript variant picker. The theme reads products, prices, availability and cart lines from Shopify. The product form submits the selected variant ID and quantity through Shopify's native cart flow.
 - [`catalogue/relay-field.json`](catalogue/relay-field.json) contains the three synthetic products, sizes, AUD prices and stock levels to enter in the test store.
