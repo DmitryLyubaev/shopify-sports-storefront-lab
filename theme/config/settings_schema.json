@@ -1,0 +1,13 @@
+[
+  {
+    "name": "Storefront",
+    "settings": [
+      {
+        "type": "collection",
+        "id": "lab_collection",
+        "label": "Shop collection",
+        "info": "Used by Shop links and the home page product grid."
+      }
+    ]
+  }
+]

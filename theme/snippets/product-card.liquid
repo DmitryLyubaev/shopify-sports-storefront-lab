@@ -1,0 +1,24 @@
+<li class="product-card">
+  <a class="product-link" href="{{ card_product.url }}">
+    <div class="product-media product-card-media">
+      {% if card_product.featured_image %}
+        {{ card_product.featured_image | image_url: width: 800 | image_tag: widths: '240, 400, 600, 800', sizes: '(min-width: 850px) 29vw, (min-width: 520px) 45vw, 90vw', loading: 'lazy', alt: '' }}
+      {% else %}
+        {% capture placeholder_type %}{% cycle 'product-1', 'product-2', 'product-3' %}{% endcapture %}
+        <span aria-hidden="true">{{ placeholder_type | placeholder_svg_tag: 'product-placeholder' }}</span>
+      {% endif %}
+    </div>
+    <h2>{{ card_product.title | escape }}</h2>
+  </a>
+  {%- assign card_price = card_product.price | money_with_currency -%}
+  <p class="product-card-price">
+    {% if card_product.price_varies %}
+      {{ 'collection.from' | t: price: card_price }}
+    {% else %}
+      {{ card_price }}
+    {% endif %}
+    {% unless card_product.available %}
+      <span class="product-card-stock">{{ 'product.sold_out' | t }}</span>
+    {% endunless %}
+  </p>
+</li>

@@ -1,0 +1,33 @@
+{
+  "navigation": {
+    "skip": "Skip to content",
+    "main": "Main navigation",
+    "shop": "Shop",
+    "cart": "Cart",
+    "continue": "Continue shopping"
+  },
+  "home": {
+    "shop": "Shop training gear"
+  },
+  "collection": {
+    "empty": "There are no products in this collection yet.",
+    "from": "From {{ price }}"
+  },
+  "product": {
+    "variant": "Variant",
+    "quantity": "Quantity",
+    "in_stock": "In stock",
+    "sold_out": "Sold out",
+    "sold_out_option": "{{ variant }} (Sold out)",
+    "add": "Add to cart"
+  },
+  "cart": {
+    "title": "Your kit bag",
+    "empty": "Your cart is empty.",
+    "subtotal": "Subtotal",
+    "quantity": "Quantity",
+    "remove": "Remove",
+    "remove_item": "Remove {{ item }}",
+    "update": "Update cart"
+  }
+}

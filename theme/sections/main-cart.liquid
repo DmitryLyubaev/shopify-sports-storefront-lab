@@ -1,0 +1,54 @@
+{%- assign shop_url = settings.lab_collection.url | default: routes.all_products_collection_url -%}
+<section class="container page-section cart-page">
+  <h1>{{ 'cart.title' | t }}</h1>
+  {% if cart.empty? %}
+    <p>{{ 'cart.empty' | t }}</p>
+    <a class="button button-primary" href="{{ shop_url }}">{{ 'navigation.continue' | t }}</a>
+  {% else %}
+    <form class="cart-form" action="{{ routes.cart_url }}" method="post">
+      <ul class="cart-lines" role="list">
+        {% for item in cart.items %}
+          {% assign quantity_id = 'CartQuantity-' | append: forloop.index %}
+          <li class="cart-line" data-testid="cart-line">
+            <div class="product-media cart-media">
+              {% if item.image %}
+                {{ item.image | image_url: width: 240 | image_tag: widths: '120, 240', sizes: '104px', loading: 'lazy', alt: '' }}
+              {% else %}
+                <span aria-hidden="true">{{ 'product-1' | placeholder_svg_tag: 'product-placeholder' }}</span>
+              {% endif %}
+            </div>
+            <div class="cart-item-details">
+              <h2><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h2>
+              {% unless item.product.has_only_default_variant %}
+                <p data-testid="cart-variant">{{ item.variant.title | escape }}</p>
+              {% endunless %}
+              <p class="cart-line-price" data-testid="cart-line-price">{{ item.final_line_price | money_with_currency }}</p>
+              <div class="cart-line-actions">
+                <div class="field quantity-field">
+                  <label for="{{ quantity_id }}">
+                    {{ 'cart.quantity' | t }}
+                    <span class="visually-hidden">{{ item.title | escape }}</span>
+                  </label>
+                  <input id="{{ quantity_id }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" step="1" inputmode="numeric" required>
+                </div>
+                <a href="{{ item.url_to_remove }}" aria-label="{{ 'cart.remove_item' | t: item: item.title | escape }}">{{ 'cart.remove' | t }}</a>
+              </div>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="cart-summary">
+        <dl class="cart-subtotal">
+          <dt>{{ 'cart.subtotal' | t }}</dt>
+          <dd data-testid="cart-subtotal">{{ cart.items_subtotal_price | money_with_currency }}</dd>
+        </dl>
+        <button class="button button-primary" type="submit" name="update">{{ 'cart.update' | t }}</button>
+        <a href="{{ shop_url }}">{{ 'navigation.continue' | t }}</a>
+      </div>
+    </form>
+  {% endif %}
+</section>
+
+{% schema %}
+{"name": "Shopping cart", "settings": []}
+{% endschema %}

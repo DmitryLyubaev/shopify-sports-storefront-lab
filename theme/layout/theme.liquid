@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title | escape }}{% unless page_title contains shop.name %} | {{ shop.name | escape }}{% endunless %}</title>
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+    {% if request.page_type == 'product' %}
+      <script src="{{ 'variant-picker.js' | asset_url }}" defer="defer"></script>
+    {% endif %}
+  </head>
+  <body>
+    {%- assign shop_url = settings.lab_collection.url | default: routes.all_products_collection_url -%}
+    <a class="skip-link" href="#MainContent">{{ 'navigation.skip' | t }}</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="{{ routes.root_url }}">
+          <span class="wordmark-mark" aria-hidden="true"></span>
+          {{ shop.name | escape }}
+        </a>
+        <nav class="main-nav" aria-label="{{ 'navigation.main' | t }}">
+          <a href="{{ shop_url }}">{{ 'navigation.shop' | t }}</a>
+          <a href="{{ routes.cart_url }}"{% if request.page_type == 'cart' %} aria-current="page"{% endif %}>
+            {{ 'navigation.cart' | t }} <span class="cart-count">{{ cart.item_count }}</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main id="MainContent" class="site-main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>{{ shop.name | escape }}</span>
+        <a href="{{ shop_url }}">{{ 'navigation.shop' | t }}</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "shopify-sports-storefront-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test --project=local",
+    "test:preview": "playwright test --project=shopify-preview"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

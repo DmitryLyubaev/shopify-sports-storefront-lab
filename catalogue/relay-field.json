@@ -1,0 +1,43 @@
+{
+  "storeName": "Relay Field",
+  "currency": "AUD",
+  "collection": {
+    "title": "Track & Training",
+    "handle": "track-training",
+    "description": "Everyday sports kit for the track, the gym and the court."
+  },
+  "products": [
+    {
+      "title": "Training Tee",
+      "handle": "training-tee",
+      "description": "A lightweight crew-neck tee for warm-up laps and gym sessions.",
+      "option": "Size",
+      "variants": [
+        { "size": "S", "priceAud": "30.00", "onHand": 10 },
+        { "size": "M", "priceAud": "30.00", "onHand": 0 },
+        { "size": "L", "priceAud": "32.00", "onHand": 10 }
+      ]
+    },
+    {
+      "title": "Pace Shorts",
+      "handle": "pace-shorts",
+      "description": "Training shorts with a drawcord waist and a small inner pocket.",
+      "option": "Size",
+      "variants": [
+        { "size": "S", "priceAud": "44.00", "onHand": 8 },
+        { "size": "M", "priceAud": "44.00", "onHand": 8 },
+        { "size": "L", "priceAud": "44.00", "onHand": 8 }
+      ]
+    },
+    {
+      "title": "Court Socks",
+      "handle": "court-socks",
+      "description": "Crew socks with a cushioned sole for court sessions.",
+      "option": "Size",
+      "variants": [
+        { "size": "S/M", "priceAud": "14.00", "onHand": 12 },
+        { "size": "L/XL", "priceAud": "14.00", "onHand": 12 }
+      ]
+    }
+  ]
+}

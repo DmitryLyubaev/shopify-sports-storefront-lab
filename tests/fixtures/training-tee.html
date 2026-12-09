@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Training Tee local fixture</title>
+    <script src="/variant-picker.js" defer></script>
+  </head>
+  <body>
+    <main data-variant-picker data-add-label="Add to cart" data-sold-out-label="Sold out">
+      <h1>Training Tee</h1>
+      <div aria-live="polite">
+        <p data-variant-price data-testid="variant-price">A$30.00</p>
+        <p data-variant-status data-testid="variant-status">In stock</p>
+      </div>
+      <form action="/cart/add" method="post">
+        <div data-variant-controls hidden>
+          <label for="variant">Size</label>
+          <select id="variant" name="id" data-variant-select>
+            <option value="101" data-price="A$30.00" data-available="true" data-status="In stock" selected>S</option>
+            <option value="102" data-price="A$30.00" data-available="false" data-status="Sold out">M (Sold out)</option>
+            <option value="103" data-price="A$32.00" data-available="true" data-status="In stock">L</option>
+          </select>
+        </div>
+        <label for="quantity">Quantity</label>
+        <input id="quantity" type="number" name="quantity" value="1" min="1" required>
+        <button type="submit" data-add-to-cart>Add to cart</button>
+      </form>
+    </main>
+  </body>
+</html>

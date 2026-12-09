@@ -1,0 +1,92 @@
+{%- liquid
+  assign selected_variant = product.selected_or_first_available_variant | default: product.variants.first
+  assign image = selected_variant.featured_image | default: product.featured_image
+  assign variant_id = 'Variant-' | append: section.id
+  assign quantity_id = 'Quantity-' | append: section.id
+  assign add_label = 'product.add' | t
+  assign in_stock_label = 'product.in_stock' | t
+  assign sold_out_label = 'product.sold_out' | t
+  assign shop_url = collection.url | default: settings.lab_collection.url | default: routes.all_products_collection_url
+-%}
+<div
+  class="container page-section product-page"
+  data-variant-picker
+  data-add-label="{{ add_label | escape }}"
+  data-sold-out-label="{{ sold_out_label | escape }}"
+>
+  <a class="back-link" href="{{ shop_url }}">{{ 'navigation.continue' | t }}</a>
+  <div class="product-layout">
+    <div class="product-media product-page-media">
+      {% if image %}
+        {% assign image_alt = image.alt | default: product.title %}
+        {{ image | image_url: width: 1200 | image_tag: widths: '400, 650, 900, 1200', sizes: '(min-width: 750px) 52vw, 95vw', fetchpriority: 'high', alt: image_alt }}
+      {% else %}
+        <span aria-hidden="true">{{ 'product-1' | placeholder_svg_tag: 'product-placeholder' }}</span>
+      {% endif %}
+    </div>
+    <div class="product-details">
+      <h1>{{ product.title | escape }}</h1>
+      <div class="variant-summary" aria-live="polite" aria-atomic="true">
+        <p class="product-price" data-variant-price data-testid="variant-price">{{ selected_variant.price | money_with_currency | strip_html | escape }}</p>
+        <p class="variant-stock" data-variant-status data-testid="variant-status">
+          {% if selected_variant.available %}{{ in_stock_label }}{% else %}{{ sold_out_label }}{% endif %}
+        </p>
+      </div>
+      {% if product.description != blank %}
+        <div class="rich-text">{{ product.description }}</div>
+      {% endif %}
+
+      {% form 'product', product, return_to: routes.cart_url, class: 'product-form' %}
+        {% if product.has_only_default_variant %}
+          <input type="hidden" name="id" value="{{ selected_variant.id }}">
+        {% else %}
+          <div class="field" data-variant-controls hidden>
+            <label for="{{ variant_id }}">
+              {% if product.options.size == 1 %}{{ product.options.first | escape }}{% else %}{{ 'product.variant' | t }}{% endif %}
+            </label>
+            <select id="{{ variant_id }}" name="id" data-variant-select>
+              {%- for variant in product.variants -%}
+                {%- assign variant_price = variant.price | money_with_currency | strip_html -%}
+                <option
+                  value="{{ variant.id }}"
+                  data-price="{{ variant_price | escape }}"
+                  data-available="{{ variant.available }}"
+                  data-status="{% if variant.available %}{{ in_stock_label | escape }}{% else %}{{ sold_out_label | escape }}{% endif %}"
+                  {% if variant.id == selected_variant.id %}selected{% endif %}
+                >
+                  {% if variant.available %}
+                    {{ variant.title | escape }}
+                  {% else %}
+                    {{ 'product.sold_out_option' | t: variant: variant.title | escape }}
+                  {% endif %}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+          <noscript>
+            <ul class="variant-links" role="list">
+              {% for variant in product.variants %}
+                <li>
+                  <a href="{{ variant.url }}"{% if variant.id == selected_variant.id %} aria-current="true"{% endif %}>
+                    {% if variant.available %}{{ variant.title | escape }}{% else %}{{ 'product.sold_out_option' | t: variant: variant.title | escape }}{% endif %}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          </noscript>
+        {% endif %}
+        <div class="field quantity-field">
+          <label for="{{ quantity_id }}">{{ 'product.quantity' | t }}</label>
+          <input id="{{ quantity_id }}" name="quantity" type="number" value="1" min="1" step="1" inputmode="numeric" required>
+        </div>
+        <button class="button button-primary" type="submit" data-add-to-cart{% unless selected_variant.available %} disabled{% endunless %}>
+          {% if selected_variant.available %}{{ add_label }}{% else %}{{ sold_out_label }}{% endif %}
+        </button>
+      {% endform %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{"name": "Product details", "settings": []}
+{% endschema %}
